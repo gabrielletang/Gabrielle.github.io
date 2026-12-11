@@ -1,0 +1,49 @@
+participant_id,game,version,played_first,play_position,engagement,functionality,continue_playing,total
+P01,Water Sort,A (original),A (original),1st,7,5,6,18
+P01,Water Sort,B (modified),A (original),2nd,6,6,5,17
+P01,Gem Match,B (modified),B (modified),1st,6,7,7,20
+P01,Gem Match,A (original),B (modified),2nd,6,6,6,18
+P01,2048,B (modified),B (modified),1st,5,5,5,15
+P01,2048,A (original),B (modified),2nd,5,7,4,16
+P01,Retroban,B (modified),B (modified),1st,6,5,6,17
+P01,Retroban,A (original),B (modified),2nd,7,6,6,19
+P02,Water Sort,A (original),A (original),1st,7,5,6,18
+P02,Water Sort,B (modified),A (original),2nd,6,6,5,17
+P02,Gem Match,B (modified),B (modified),1st,4,7,6,17
+P02,Gem Match,A (original),B (modified),2nd,6,4,3,13
+P02,2048,A (original),A (original),1st,5,5,5,15
+P02,2048,B (modified),A (original),2nd,4,2,4,10
+P02,Retroban,A (original),A (original),1st,2,6,8,16
+P02,Retroban,B (modified),A (original),2nd,3,6,9,18
+P03,Water Sort,B (modified),B (modified),1st,7,8,9,24
+P03,Water Sort,A (original),B (modified),2nd,6,6,5,17
+P03,Gem Match,A (original),A (original),1st,6,7,8,21
+P03,Gem Match,B (modified),A (original),2nd,6,6,6,18
+P03,2048,B (modified),B (modified),1st,6,6,6,18
+P03,2048,A (original),B (modified),2nd,4,2,4,10
+P03,Retroban,B (modified),B (modified),1st,6,6,6,18
+P03,Retroban,A (original),B (modified),2nd,3,4,8,15
+P04,Water Sort,A (original),A (original),1st,8,8,9,25
+P04,Water Sort,B (modified),A (original),2nd,8,8,8,24
+P04,Gem Match,A (original),A (original),1st,6,8,9,23
+P04,Gem Match,B (modified),A (original),2nd,9,8,7,24
+P04,2048,A (original),A (original),1st,5,9,7,21
+P04,2048,B (modified),A (original),2nd,4,3,5,12
+P04,Retroban,A (original),A (original),1st,3,4,9,16
+P04,Retroban,B (modified),A (original),2nd,4,6,7,17
+P05,Water Sort,B (modified),B (modified),1st,7,6,5,18
+P05,Water Sort,A (original),B (modified),2nd,6,6,2,14
+P05,Gem Match,B (modified),B (modified),1st,6,9,7,22
+P05,Gem Match,A (original),B (modified),2nd,5,9,3,17
+P05,2048,B (modified),B (modified),1st,5,7,5,17
+P05,2048,A (original),B (modified),2nd,5,3,9,17
+P05,Retroban,B (modified),B (modified),1st,4,5,6,15
+P05,Retroban,A (original),B (modified),2nd,4,9,3,16
+P06,Water Sort,B (modified),B (modified),1st,7,5,6,18
+P06,Water Sort,A (original),B (modified),2nd,9,7,4,20
+P06,Gem Match,A (original),A (original),1st,5,3,6,14
+P06,Gem Match,B (modified),A (original),2nd,8,4,4,16
+P06,2048,A (original),A (original),1st,4,8,3,15
+P06,2048,B (modified),A (original),2nd,5,8,4,17
+P06,Retroban,A (original),A (original),1st,6,9,5,20
+P06,Retroban,B (modified),A (original),2nd,7,7,5,19

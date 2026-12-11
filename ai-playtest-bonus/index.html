@@ -18,19 +18,19 @@
 <h1>Mini-game playtest</h1>
 <div id="app"></div>
 <script>
-// Random order assignment (see human_assignment.csv). "A" = original version, "B" = modified version.
+// Random order assignment (see results/human_play_order.csv). "A" = original version, "B" = modified version.
 var ORDER = {
-  "Water Sort": ["P1","P2","P4"],
-  "Gem Match":  ["P3","P4","P6"],
-  "2048":       ["P2","P4","P6"],
-  "Retroban":   ["P2","P4","P6"]
+  "Water Sort": ["P01","P02","P04"],
+  "Gem Match":  ["P03","P04","P06"],
+  "2048":       ["P02","P04","P06"],
+  "Retroban":   ["P02","P04","P06"]
 }; // players listed here play A first; everyone else plays B first
 var PATH = { "Water Sort": "water-sort", "Gem Match": "gem-match", "2048": "2048", "Retroban": "retroban" };
 var p = new URLSearchParams(location.search).get("p");
 var app = document.getElementById("app");
 if (!p) {
   var h = '<p>Pick your player ID (given to you by the organizer):</p><div class="players">';
-  for (var i = 1; i <= 6; i++) h += '<a href="?p=P' + i + '">Player P' + i + '</a>';
+  for (var i = 1; i <= 6; i++) h += '<a href="?p=P0' + i + '">Player P0' + i + '</a>';
   app.innerHTML = h + '</div>';
 } else {
   var h = '<p>Hi <b>' + p + '</b>! There are 4 games. For each game, play <b>Version 1</b> first, then <b>Version 2</b>. ' +

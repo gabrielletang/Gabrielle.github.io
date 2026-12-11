@@ -1,5 +1,30 @@
 # AI Agents as Playtesters — Bonus Project
 
+**Folder layout**
+
+| Folder / file | Contents |
+|---|---|
+| `water-sort/`, `gem-match/`, `2048/`, `retroban/` | Game source code. `a/` = original version, `b/` = modified version |
+| `agent/` | AI playtester agent code (browser harness + prompt builder + score collector) |
+| `AGENT_PROMPT.md` | The exact prompt given to every AI trial |
+| `logs/` | 40 AI conversation logs: instructions given to the agent + every action + its full response |
+| `action-logs/` | Raw browser action log of each AI trial |
+| `results/ai_scores.csv` | All AI scores: game, version, Trial 1–5, three 1–10 ratings |
+| `results/human_scores.csv` | All human scores: anonymous participant ID (P01–P06), game, version, which version was played first, three 1–10 ratings |
+| `results/human_play_order.csv` | Random play-order assignment per participant and game |
+| `index.html` | Start page for human players |
+
+## Models and tools used
+
+| Step | Model / tool |
+|---|---|
+| Game modification | Claude Opus 5.5 (Anthropic), one Claude session |
+| AI playtesting | Claude Opus 5.5 (Anthropic), 40 separate new Claude agent sessions (one per trial), each driving headless Chromium via Playwright (Python) through `agent/server.py` + `agent/ctl.py` |
+| Hosting | GitHub Pages |
+| Score analysis | Python (`agent/collect.py`) and a spreadsheet |
+
+Prompt: `AGENT_PROMPT.md` (playtester instructions) + the browser how-to appended by `agent/make_prompt.py`; the full text each trial received is reproduced at the top of its log in `logs/`. No API keys are used or stored in this repository.
+
 A/B test of four web mini-games: can an LLM agent rate the gameplay experience the way human players do?
 
 Every game has two versions, served side by side from this repository:
@@ -38,9 +63,9 @@ Everything else is identical between A and B (check with `diff -r <game>/a <game
 - **Logs:** `logs/<game>_<version>_trial<n>.md` holds each session's verbatim instructions, every numbered action with what the agent saw, and its full final answer. `action-logs/` holds the raw browser action log of each session.
 
 ### Human playtesting
-- 6 players (not the author), none of whom had played either version before.
+- 6 players (not the author), none of whom had played either version before. They are identified only by anonymous IDs P01–P06.
 - Every player plays both versions of all four games.
-- For each game, 3 players were randomly assigned to play A first and 3 to play B first (`human_assignment.csv`, generated with `random.seed(20261211)`).
+- For each game, 3 players were randomly assigned to play A first and 3 to play B first (`results/human_play_order.csv`, generated with `random.seed(20261211)`).
 - Players open the site's start page, choose their player ID, and follow the "Version 1 → Version 2" links, which already apply their order.
 - Same three 1–10 ratings as the AI.
 
@@ -53,7 +78,7 @@ Everything else is identical between A and B (check with `diff -r <game>/a <game
    python3 -m http.server 8000
    # open http://localhost:8000/
    ```
-2. **AI trials:** `pip install playwright && playwright install chromium`. For each trial, generate its instructions with `python3 agent/make_prompt.py "<Game>" <URL> <trial-id> <port>` and give them to a brand-new LLM agent session that has a shell (we used Claude agent sessions). The agent starts `agent/server.py`, plays through `agent/ctl.py`, and writes its log to `logs/`. Run 5 trials per version, then `python3 agent/collect.py` prints every trial's three ratings.
+2. **AI trials:** `pip install playwright && playwright install chromium`. For each trial, generate its instructions with `python3 agent/make_prompt.py "<Game>" <URL> <trial-id> <port>` and give them to a brand-new LLM agent session that has a shell (we used Claude agent sessions). The agent starts `agent/server.py`, plays through `agent/ctl.py`, and writes its log to `logs/`. Run 5 trials per version, then `python3 agent/collect.py` prints every trial's three ratings (stored in `results/ai_scores.csv`).
    - Without a shell-capable agent: paste the prompt from `AGENT_PROMPT.md` (with the URL) into any browsing agent (e.g. Claude in Chrome, ChatGPT agent), one new session per trial, and save the conversation.
-3. **Human trials:** give each player a player ID (P1–P6) and the start-page link. They play in the order shown and report their three scores per version.
+3. **Human trials:** give each player an anonymous ID (P01–P06) and the start-page link. They play in the order shown and report their three scores per version.
 4. Compute the mean of each rating for each game × version × rater type (AI vs human), and compare the B − A differences.
