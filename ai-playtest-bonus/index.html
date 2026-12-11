@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-game playtest</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .game { border: 1px solid #ddd; border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
+  .game h2 { font-size: 18px; margin: 0 0 6px; }
+  a.play { display: inline-block; margin: 4px 8px 4px 0; padding: 8px 14px; background: #2d6cdf; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .players a { display: inline-block; margin: 6px 10px 6px 0; font-size: 18px; }
+  .note { color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Mini-game playtest</h1>
+<div id="app"></div>
+<script>
+// Random order assignment (see human_assignment.csv). "A" = original version, "B" = modified version.
+var ORDER = {
+  "Water Sort": ["P1","P2","P4"],
+  "Gem Match":  ["P3","P4","P6"],
+  "2048":       ["P2","P4","P6"],
+  "Retroban":   ["P2","P4","P6"]
+}; // players listed here play A first; everyone else plays B first
+var PATH = { "Water Sort": "water-sort", "Gem Match": "gem-match", "2048": "2048", "Retroban": "retroban" };
+var p = new URLSearchParams(location.search).get("p");
+var app = document.getElementById("app");
+if (!p) {
+  var h = '<p>Pick your player ID (given to you by the organizer):</p><div class="players">';
+  for (var i = 1; i <= 6; i++) h += '<a href="?p=P' + i + '">Player P' + i + '</a>';
+  app.innerHTML = h + '</div>';
+} else {
+  var h = '<p>Hi <b>' + p + '</b>! There are 4 games. For each game, play <b>Version 1</b> first, then <b>Version 2</b>. ' +
+          'Play each version for about 3–5 minutes (or until you finish a level), then give it three scores from 1 to 10:</p>' +
+          '<ol><li><b>Engagement</b> — how engaging was it?</li><li><b>Functionality</b> — how well did it work (pros &amp; cons)?</li>' +
+          '<li><b>Continue playing</b> — how willing are you to keep playing?</li></ol>' +
+          '<p class="note">Rate each version on its own. There are no right answers.</p>';
+  Object.keys(PATH).forEach(function (g) {
+    var aFirst = ORDER[g].indexOf(p) >= 0;
+    var first = aFirst ? "a" : "b", second = aFirst ? "b" : "a";
+    h += '<div class="game"><h2>' + g + '</h2>' +
+         '<a class="play" target="_blank" href="' + PATH[g] + '/' + first + '/">Version 1</a>' +
+         '<a class="play" target="_blank" href="' + PATH[g] + '/' + second + '/">Version 2</a></div>';
+  });
+  app.innerHTML = h;
+}
+</script>
+</body>
+</html>
