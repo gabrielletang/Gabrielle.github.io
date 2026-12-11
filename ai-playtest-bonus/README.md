@@ -22,15 +22,20 @@ Everything else is identical between A and B (check with `diff -r <game>/a <game
 
 **Shared harness change (identical in A and B):** a few lines at the top of each `index.html` give each version its own saved-data space in the browser (best score, progress). Without it, both versions live on the same website and would share saved scores, so playing one would leak into the other.
 
-**Independence:** the modifications were made with Claude (Anthropic). The A/B playtesting is done by a different agent (ChatGPT agent, OpenAI), started fresh for every trial.
+**Independence:** the modifications were made in one Claude session (the "modification agent"). Every A/B trial was played by a separate, brand-new Claude agent session that received only the fixed playtester prompt and one URL. The testers had no access to the modification session's context, did not know which version (if any) was modified, and were told not to read page source. Limitation: both are Claude models, and the tester sessions were launched by the modification session (see report).
 
 ## Experimental procedure
 
 ### AI playtesting
-- Prompt: [`AGENT_PROMPT.md`](AGENT_PROMPT.md).
-- 4 games × 2 versions × 5 independent trials = 40 sessions. Each trial is a brand-new agent session with no earlier gameplay or ratings.
+- Agent: a fresh Claude agent session per trial (40 sessions), driving a real headless Chromium browser through a small tool in [`agent/`](agent/):
+  - `agent/server.py` — opens one browser per trial and accepts commands (open, click x y, key, type, scroll, wait, screenshot). Every action is logged.
+  - `agent/ctl.py` — the command-line tool the agent calls; each command returns a fresh 800×700 screenshot, which the agent looks at before choosing its next action. The agent only sees pixels, like a human.
+  - `agent/make_prompt.py` — builds each trial's instructions: the fixed playtester prompt ([`AGENT_PROMPT.md`](AGENT_PROMPT.md)) plus the browser how-to.
+  - `agent/collect.py` — pulls the three ratings out of every log.
+- Games were played on the live URLs above (the same pages the human players used).
+- 4 games × 2 versions × 5 independent trials = 40 sessions, run in an interleaved order (A and B alternating). No session saw any earlier gameplay or ratings.
 - Every trial records three 1–10 ratings: Engagement, Functionality (pros & cons), Continue playing (total out of 30).
-- Full conversation logs are in `logs/`.
+- **Logs:** `logs/<game>_<version>_trial<n>.md` holds each session's verbatim instructions, every numbered action with what the agent saw, and its full final answer. `action-logs/` holds the raw browser action log of each session.
 
 ### Human playtesting
 - 6 players (not the author), none of whom had played either version before.
@@ -48,6 +53,7 @@ Everything else is identical between A and B (check with `diff -r <game>/a <game
    python3 -m http.server 8000
    # open http://localhost:8000/
    ```
-2. **AI trials:** for each game and version, start a new agent session, paste the prompt from `AGENT_PROMPT.md` with the game's URL, save the log, and copy the three scores into the results sheet. Repeat 5 times per version.
+2. **AI trials:** `pip install playwright && playwright install chromium`. For each trial, generate its instructions with `python3 agent/make_prompt.py "<Game>" <URL> <trial-id> <port>` and give them to a brand-new LLM agent session that has a shell (we used Claude agent sessions). The agent starts `agent/server.py`, plays through `agent/ctl.py`, and writes its log to `logs/`. Run 5 trials per version, then `python3 agent/collect.py` prints every trial's three ratings.
+   - Without a shell-capable agent: paste the prompt from `AGENT_PROMPT.md` (with the URL) into any browsing agent (e.g. Claude in Chrome, ChatGPT agent), one new session per trial, and save the conversation.
 3. **Human trials:** give each player a player ID (P1–P6) and the start-page link. They play in the order shown and report their three scores per version.
 4. Compute the mean of each rating for each game × version × rater type (AI vs human), and compare the B − A differences.

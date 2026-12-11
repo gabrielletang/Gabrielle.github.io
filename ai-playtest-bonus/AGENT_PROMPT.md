@@ -1,6 +1,6 @@
 # AI playtester prompt
 
-Used for every AI trial. Start **a new agent session** for each trial (no memory, no earlier ratings), paste the prompt below, and replace `{GAME}` and `{URL}`.
+Used for every AI trial (this is the exact text each tester agent received, followed by the browser how-to from `agent/make_prompt.py`). Start **a new agent session** for each trial (no memory, no earlier ratings), paste the prompt below, and replace `{GAME}` and `{URL}`.
 
 Trials: 4 games × 2 versions × 5 trials = 40 sessions. Save the full conversation log of each one (file name e.g. `logs/2048_b_trial3.md`).
 
@@ -11,7 +11,7 @@ Trials: 4 games × 2 versions × 5 trials = 40 sessions. Save the full conversat
 | 2048 | `{SITE}/2048/a/` | `{SITE}/2048/b/` |
 | Retroban | `{SITE}/retroban/a/` | `{SITE}/retroban/b/` |
 
-`{SITE}` = the GitHub Pages address of this repository.
+`{SITE}` = https://gabrielletang.github.io/Gabrielle.github.io/ai-playtest-bonus
 
 ---
 
